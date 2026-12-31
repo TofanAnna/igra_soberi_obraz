@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Интерактивная игра «Выбери идеальный образ»: несколько вопросов о стиле, событии и предпочтениях — и персональная fashion-рекомендация." />
+  <title>Выбери идеальный образ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <p class="brand">Atelier Look</p>
+      <p class="brand-note">Beauty &amp; Fashion</p>
+    </header>
+
+    <main class="shell" id="app">
+      <section class="screen screen-intro is-active" data-screen="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Интерактивная подборка</p>
+        <h1 id="intro-title">Выбери идеальный образ</h1>
+        <p class="lead">
+          Ответьте на несколько вопросов о событии, стиле и предпочтениях.
+          В конце вы получите готовый образ: одежду, макияж, причёску и палитру.
+        </p>
+        <ul class="intro-points">
+          <li>7 коротких вопросов</li>
+          <li>Персональный результат</li>
+          <li>Можно пройти снова</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-action="start">Начать подбор</button>
+      </section>
+
+      <section class="screen screen-quiz" data-screen="quiz" hidden aria-labelledby="question-title">
+        <div class="quiz-head">
+          <button class="btn btn-ghost" type="button" data-action="back" aria-label="Вернуться к предыдущему вопросу">Назад</button>
+          <p class="progress-label" id="progress-label">Вопрос 1 из 7</p>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progress">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+        <p class="eyebrow" id="question-kicker">Событие</p>
+        <h2 id="question-title">Для какого случая собираем образ?</h2>
+        <p class="question-hint" id="question-hint"></p>
+        <div class="options" id="options" role="listbox" aria-labelledby="question-title"></div>
+      </section>
+
+      <section class="screen screen-result" data-screen="result" hidden aria-labelledby="result-title">
+        <p class="eyebrow">Ваш образ</p>
+        <h2 id="result-title"></h2>
+        <p class="result-tagline" id="result-tagline"></p>
+        <p class="result-copy" id="result-copy"></p>
+
+        <div class="palette" id="result-palette" aria-label="Цветовая палитра образа"></div>
+
+        <div class="result-grid">
+          <article class="result-card">
+            <h3>Одежда</h3>
+            <ul id="result-outfit"></ul>
+          </article>
+          <article class="result-card">
+            <h3>Макияж</h3>
+            <p id="result-makeup"></p>
+          </article>
+          <article class="result-card">
+            <h3>Причёска</h3>
+            <p id="result-hair"></p>
+          </article>
+          <article class="result-card">
+            <h3>Акценты</h3>
+            <ul id="result-accents"></ul>
+          </article>
+        </div>
+
+        <p class="result-tip" id="result-tip"></p>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" type="button" data-action="restart">Пройти ещё раз</button>
+          <button class="btn btn-secondary" type="button" data-action="copy">Скопировать результат</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Инструмент для beauty- и fashion-проектов. Вопросы и образы можно адаптировать под бренд.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
